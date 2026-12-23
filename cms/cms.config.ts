@@ -1,10 +1,10 @@
 export const cmsConfig = {
-  id: 'jorip-wedding',
-  name: 'JORIP WEDDING · JoripCMS',
-  adminTitle: 'JORIP WEDDING · JoripCMS',
+  id: 'jorip-hanui',
+  name: 'JORIP HANUI · JoripCMS',
+  adminTitle: 'JORIP HANUI · JoripCMS',
   adminDescription: '홈페이지 운영 및 콘텐츠 관리',
-  adminBaseUrl: 'https://jorip-wedding.joripspace.run/admin',
-  emailDomain: 'jorip-wedding.joripspace.run',
+  adminBaseUrl: 'https://jorip-hanui.joripspace.run/admin',
+  emailDomain: 'jorip-hanui.joripspace.run',
   lmsVideoProviders: ['youtube', 'vimeo', 'cloudflare-stream'],
   modules: [
     'dashboard',
