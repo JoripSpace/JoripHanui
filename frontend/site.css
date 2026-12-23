@@ -86,3 +86,5 @@ footer{padding:26px var(--side) 44px;font-size:15px}
 #fields :focus-visible,#form button:focus-visible{outline-offset:2px}
 #form button{min-height:62px;padding:0 38px;background:var(--dye);color:var(--ink);font-weight:800;font-size:19px}
 #form button:hover:enabled{background:#f6c655}
+aside{padding:8px 20px;background:var(--dye);color:var(--ink);font-size:15px;text-align:center}
+aside a{color:inherit;font-weight:700}
