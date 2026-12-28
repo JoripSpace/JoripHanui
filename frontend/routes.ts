@@ -87,7 +87,7 @@ function renderSsrHtml(origin:string,data:SiteData):string{
   name,
   url:canonical,
   image:ogImage,
-  description:'첫 진료 한 시간 동안 맥과 증상을 천천히 살핍니다. 증상별 진료 안내, 야간 진료시간과 비용을 확인하고 예약하세요.',
+  description:'초진 한 시간 동안 맥과 증상을 천천히 살핍니다. 증상별 진료 안내, 야간 진료시간과 비용을 확인하고 예약하세요.',
   telephone:phone,
   ...(address?{address:{'@type':'PostalAddress',streetAddress:address,addressCountry:'KR'}}:{}),
   ...(openingHoursSpecification.length?{openingHoursSpecification}:{}),
