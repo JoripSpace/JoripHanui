@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s)
 const SIM=144,PRESSURE_STEPS=12,INTRO=2.6
 // 큰 화면에서도 그리는 점의 수를 묶어 내장그래픽에서 끊기지 않게 한다.
-const MAX_PIXELS=1.5e6,INK_WIDTH=1100,SLOW=24,LEVELS=[1,.72,.5]
+const MAX_PIXELS=1.5e6,INK_WIDTH=1100,SLOW=38,LEVELS=[1,.72,.5]
 const hero=$('.hero'),canvas=$('#scene'),heading=$('.hero h1'),lead=$('#lead'),words=$('#words')
 
 const VERTEX=`#version 300 es
@@ -113,15 +113,18 @@ async function start(){
  }
  function measure(){
   const w=hero.clientWidth,h=hero.clientHeight
-  if(w===size.w&&h===size.h)return
+  if(gl.isContextLost()||w===size.w&&h===size.h)return
   size={w,h};aspect=w/h
   const ratio=Math.min(devicePixelRatio,2,Math.sqrt(MAX_PIXELS/(w*h)))*LEVELS[level]
   canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio)
-  if(vel)for(const t of [vel.read,vel.write,prs.read,prs.write,dye.read,dye.write,div,curl,paper])free(t)
+  const old=vel?[vel.read,vel.write,prs.read,prs.write,dye.read,dye.write,div,curl,paper]:[],drawn=dye?.read
   const sw=Math.round(aspect>1?SIM*aspect:SIM),sh=Math.round(aspect>1?SIM:SIM/aspect),fine=Math.min(1,INK_WIDTH/Math.max(canvas.width,canvas.height))
   vel=pair(sw,sh);prs=pair(sw,sh);div=target(sw,sh);curl=target(sw,sh)
-  paper=target(canvas.width,canvas.height);run('paper',paper,{})
   dye=pair(Math.round(canvas.width*fine),Math.round(canvas.height*fine))
+  paper=target(canvas.width,canvas.height);run('paper',paper,{})
+  // 크기가 바뀌어도 그려 둔 먹은 이어 간다.
+  if(drawn)run('carry',dye.read,{vel:vel.read.tex,src:drawn.tex,dt:0,texel:[0,0],fade:0})
+  old.forEach(free)
   write()
  }
  const push=(at,from,vx,vy,color,area)=>{
