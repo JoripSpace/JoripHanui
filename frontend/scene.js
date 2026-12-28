@@ -96,6 +96,7 @@ async function start(){
 
  // 지금 글씨를 화면의 h1 자리에 맞춰 그려 먹이 모일 모양으로 쓴다.
  function write(){
+  if(!dye)return
   const box=hero.getBoundingClientRect(),at=heading.getBoundingClientRect(),style=getComputedStyle(heading)
   const c=document.createElement('canvas'),scale=dye.read.w/size.w
   c.width=dye.read.w;c.height=dye.read.h
@@ -171,7 +172,7 @@ async function start(){
   if(++level<LEVELS.length){size={w:1,h:1};measure()}
   else{seen=false;hero.classList.remove('live','ready')}
  }
- function wake(){if(!running&&seen){running=true;requestAnimationFrame(frame)}}
+ function wake(){if(!running&&seen&&vel){running=true;requestAnimationFrame(frame)}}
  const stirUp=amount=>{if(stir<=.012)last=performance.now();stir=Math.min(1.5,stir+amount);wake()}
  const point=event=>{const box=hero.getBoundingClientRect();return [(event.clientX-box.left)/size.w,1-(event.clientY-box.top)/size.h]}
 
