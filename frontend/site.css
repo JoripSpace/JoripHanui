@@ -79,7 +79,7 @@ section:not(.hero){padding:clamp(72px,8vw,116px) var(--side) 0}
 .sym-note dt{font-weight:700;color:var(--sage)}
 .note-jump{align-self:flex-start;margin-top:24px;font-size:15px;font-weight:700;color:var(--clay);text-decoration:underline;text-underline-offset:5px;background:none;border:0;padding:0;cursor:pointer}
 
-/* 첫 진료 60분 */
+/* 초진 60분 */
 .first{margin-top:clamp(72px,8vw,116px);padding-block:clamp(64px,7vw,104px)!important;background:var(--sand)}
 .first-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,5vw,76px);align-items:center}
 .first-pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
