@@ -21,7 +21,7 @@
 | 비용 | 제목은 항목 이름, 요약은 조건, 금액 항목은 오른쪽에 표시됩니다. |
 | 신청 접수 › 진료 예약 신청 | 방문자가 보낸 신청 (암호화 저장) |
 
-상호와 첫 화면 문구, 소개 글은 `frontend/index.html`에서 수정합니다.
+상호와 첫 화면 문구, 소개 글은 `frontend/index.html`에서 수정합니다. 첫 화면의 먹 글씨와 사진은 `frontend/scene.js`가 그리며, 글씨는 `index.html`의 제목과 증상 게시판에서, 사진은 `frontend/assets/clinic.webp`에서 가져옵니다.
 
 ## 시작하기
 
