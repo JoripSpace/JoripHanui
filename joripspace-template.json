@@ -3,7 +3,7 @@
   "template_id": "template_0716ac148a241ee4587899d2",
   "slug": "jorip-hanui",
   "name": "한의원 Jorip",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "한의원을 위한 홈페이지 템플릿입니다. 화면을 저으면 먹이 번지며 진료실이 드러나고, 증상을 누르면 진료에서 살피는 것을 알려 줍니다. 요일별 진료시간을 보여 주고 예약 신청을 받으세요.",
   "category": "business",
   "source_root": ".",
